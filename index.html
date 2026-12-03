@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" id="html-root">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlloDetaling | דיטיילינג, ניקוי עמוק ופוליש לרכב</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --whatsapp: #25D366;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: rgba(15, 23, 42, 0.95);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--accent);
+      direction: ltr;
+    }
+    .lang-switch {
+      display: flex;
+      gap: 0.4rem;
+    }
+    .lang-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+    }
+    .hero {
+      text-align: center;
+      padding: 4.5rem 1.2rem;
+      background: radial-gradient(circle at top, #1e293b, var(--bg));
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 { font-size: 2.3rem; margin-bottom: 0.7rem; }
+    .hero p { color: var(--muted); max-width: 560px; margin: 0 auto 1.5rem; font-size: 1.05rem; }
+    .hero-cta {
+      display: inline-block;
+      background: var(--whatsapp);
+      color: #fff;
+      padding: 0.9rem 1.8rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem; }
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 2rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.6rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card.featured {
+      border: 2px solid var(--accent);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #000;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.6rem;
+    }
+    .card h3 { font-size: 1.3rem; margin-bottom: 0.8rem; }
+    .features { list-style: none; margin-bottom: 1.5rem; color: #cbd5e1; font-size: 0.95rem; }
+    .features li { margin-bottom: 0.5rem; }
+    .features li::before { content: "✓ "; color: var(--accent); font-weight: bold; }
+    .book-btn {
+      width: 100%;
+      padding: 0.85rem;
+      background: var(--accent);
+      color: #000;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .book-btn:hover { opacity: 0.9; }
+
+    /* Booking Form Box */
+    .booking-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 600px;
+      margin: 3rem auto 0;
+    }
+    .input-group { margin-bottom: 1rem; }
+    .input-group label { display: block; margin-bottom: 0.4rem; font-size: 0.9rem; color: var(--muted); }
+    .input-field {
+      width: 100%;
+      padding: 0.8rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    .whatsapp-submit {
+      width: 100%;
+      padding: 1rem;
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">AlloDetaling</div>
+    <div class="lang-switch">
+      <button class="lang-btn active" id="btn-he" onclick="setLang('he')">עברית</button>
+      <button class="lang-btn" id="btn-ar" onclick="setLang('ar')">العربية</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 id="hero-title">ניקוי עמוק ופוליש מקצועי לרכב</h1>
+    <p id="hero-sub">מחזירים לרכב שלך את הברק והניקיון של רכב חדש – ניקוי פנים יסודי, חידוש פנסים ופוליש רב-שלבי.</p>
+    <a href="#booking-box" class="hero-cta" id="hero-cta">קביעת תור / הצעת מחיר בוואטסאפ</a>
+  </section>
+
+  <main class="container">
+    <h2 class="section-title" id="packages-title">חבילות השירות שלנו</h2>
+    <div class="grid" id="packages-grid"></div>
+
+    <div class="booking-section" id="booking-box">
+      <h2 style="margin-bottom: 1.2rem; text-align: center;" id="form-title">תיאום תור / קבלת הצעת מחיר</h2>
+      <div class="input-group">
+        <label id="lbl-name">שם מלא</label>
+        <input type="text" id="cust-name" class="input-field">
+      </div>
+      <div class="input-group">
+        <label id="lbl-car">סוג רכב ושנה (לדוגמה: טויוטה קורולה 2022)</label>
+        <input type="text" id="cust-car" class="input-field">
+      </div>
+      <div class="input-group">
+        <label id="lbl-service">בחירת חבילה</label>
+        <select id="cust-service" class="input-field"></select>
+      </div>
+      <div class="input-group">
+        <label id="lbl-day">יום ושעה מועדפים</label>
+        <input type="text" id="cust-day" class="input-field">
+      </div>
+      <button class="whatsapp-submit" id="btn-submit" onclick="sendBooking()">שליחה בוואטסאפ</button>
+    </div>
+  </main>
+
+  <footer>
+    <p id="footer-text">© 2026 AlloDetaling • עוספיא והסביבה • וואטסאפ: 050-9898071</p>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "972509898071";
+    let currentLang = "he";
+
+    const content = {
+      he: {
+        heroTitle: "ניקוי עמוק ופוליש מקצועי לרכב",
+        heroSub: "מחזירים לרכב שלך את הברק והניקיון של רכב חדש – ניקוי פנים יסודי, חידוש פנסים ופוליש רב-שלבי.",
+        heroCta: "קביעת תור / הצעת מחיר בוואטסאפ",
+        packagesTitle: "חבילות השירות שלנו",
+        bookBtn: "בחירת חבילה ותיאום",
+        formTitle: "תיאום תור / קבלת הצעת מחיר",
+        lblName: "שם מלא",
+        lblCar: "סוג רכב ושנה (לדוגמה: טויוטה קורולה 2022)",
+        lblService: "בחירת חבילה",
+        lblDay: "יום ושעה מועדפים",
+        btnSubmit: "שליחה בוואטסאפ",
+        footer: "© 2026 AlloDetaling • עוספיא והסביבה • וואטסאפ: 050-9898071",
+        alertMissing: "נא למלא שם מלא וסוג רכב.",
+        packages: [
+          {
+            badge: "",
+            name: "ניקוי פנים עמוק (Deep Interior)",
+            features: [
+              "שאיבה יסודית וניקוי בקיטור",
+              "ניקוי והזנת מושבי עור / בד והסרת כתמים",
+              "חיטוי מערכת המיזוג והעלמת ריחות",
+              "ניקוי תקרת הרכב, שטיחים ותא מטען"
+            ]
+          },
+          {
+            badge: "הכי מבוקש",
+            featured: true,
+            name: "חבילת VIP: ניקוי עמוק + פוליש",
+            features: [
+              "כל הטיפולים של חבילת ניקוי הפנים העמוק",
+              "פוליש להסרת שריטות עדינות (Swirls) והחזרת הברק",
+              "ציפוי הגנה הידרופובי (ווקס / סילנט)",
+              "חידוש פלסטיקה חיצונית וצמיגים"
+            ]
+          },
+          {
+            badge: "",
+            name: "פוליש חיצוני וחידוש צבע",
+            features: [
+              "שטיפה ידנית וניקוי פלסטלינה (Clay Bar)",
+              "פוליש רב-שלבי להסרת חמצון ושריטות",
+              "אטימת צבע להגנה מפני שמש ולכלוך",
+              "אפשרות לתוספת חידוש פנסים"
+            ]
+          }
+        ]
+      },
+      ar: {
+        heroTitle: "تنظيف عميق وتلميع (بوليش) احترافي للسيارات",
+        heroSub: "نعيد لسيارتك لمعان ونظافة الوكالة – تنظيف داخلي شامل، إزالة البقع، وتلميع الطلاء بأعلى جودة في عسفيا والمنطقة.",
+        heroCta: "احجز موعداً أو اطلب عرض سعر عبر واتساب",
+        packagesTitle: "باقات الخدمات لدينا",
+        bookBtn: "اختر الباقة وتواصل معنا",
+        formTitle: "حجز موعد / طلب عرض سعر",
+        lblName: "الاسم الكامل",
+        lblCar: "نوع السيارة وسنة الصنع (مثال: مازدا 3 2021)",
+        lblService: "اختر الباقة المطلوبة",
+        lblDay: "اليوم والوقت المفضل",
+        btnSubmit: "إرسال عبر واتساب",
+        footer: "© 2026 AlloDetaling • عسفيا والمنطقة • واتساب: 050-9898071",
+        alertMissing: "يرجى إدخال الاسم الكامل ونوع السيارة.",
+        packages: [
+          {
+            badge: "",
+            name: "تنظيف داخلي عميق (Deep Interior)",
+            features: [
+              "شفط شامل وتنظيف بالبخار التعقيمي",
+              "تنظيف مقاعد القماش أو الجلد وإزالة البقع الصعبة",
+              "تعقيم فتحات التكييف وإزالة الروائح",
+              "تنظيف السقف، الأرضيات وصندوق السيارة"
+            ]
+          },
+          {
+            badge: "الأكثر طلباً",
+            featured: true,
+            name: "باقة VIP: تنظيف عميق + بوليش كامل",
+            features: [
+              "تشمل جميع خدمات التنظيف الداخلي العميق",
+              "بوليش احترافي لإزالة الخدوش السطحية وإعادة اللمعان",
+              "طبقة حماية للطلاء (واكس / سيلنت)",
+              "تلميع البلاستيك الخارجي والإطارات"
+            ]
+          },
+          {
+            badge: "",
+            name: "بوليش خارجي وتجديد الطلاء",
+            features: [
